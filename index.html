@@ -522,6 +522,29 @@ const onScroll=()=>nav.classList.toggle("solid",scrollY>30); onScroll(); addEven
 document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>location.search.includes("shot")?el.classList.add("in"):io.observe(el));
+
+// Visit + download-click counter → ReviX Google Sheet (SiteVisits tab).
+// No cookies, nothing personal: a random visitor id kept in this browser.
+// Open the site once with ?me=1 so your own visits are not counted.
+(function(){
+  try{
+    if(location.hostname!=="scorpion30.github.io"||navigator.webdriver)return;
+    const q=new URLSearchParams(location.search);
+    const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+    if(q.get("me")==="1")ls.set("rvx-me","1");
+    if(ls.get("rvx-me")==="1")return;
+    let vid=ls.get("rvx-vid");
+    if(!vid){vid=Math.random().toString(36).slice(2,12);ls.set("rvx-vid",vid)}
+    let ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+    if(ref===location.hostname)ref="";
+    const base={src:q.get("src")||"",dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",ref:ref,vid:vid,lang:(navigator.language||"").slice(0,5),page:location.pathname};
+    const API="https://script.google.com/macros/s/AKfycbz__x0kFOBzxeMDIv32FwyNy8-O1o7XSNwG4GtpMe_SujvS10ujJMXFiwGXpmiNP4t5/exec";
+    const send=ev=>{const u=API+"?"+new URLSearchParams(Object.assign({action:"site",ev:ev},base));try{fetch(u,{mode:"no-cors",keepalive:true})}catch(e){new Image().src=u}};
+    let seen=false;try{seen=sessionStorage.getItem("rvx-seen")==="1";sessionStorage.setItem("rvx-seen","1")}catch(e){}
+    if(!seen)send("visit");
+    document.querySelectorAll(".js-download").forEach(a=>a.addEventListener("click",()=>send("download")));
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
