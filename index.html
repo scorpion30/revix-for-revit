@@ -3,11 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReviX — Revit tools that do the boring part</title>
-<meta name="description" content="ReviX is a free add-in for Autodesk Revit 2024–2027: rooms and finishes, door numbering, sheets, parameters, coordination and AI — one ribbon tab, one click to install.">
-<meta property="og:title" content="ReviX for Revit">
-<meta property="og:description" content="Revit tools that do the boring part. Revit 2024–2027.">
-<meta property="og:image" content="https://scorpion30.github.io/revix-for-revit/revix-logo.png">
+<title>ReviX – Free Revit Add-in: Batch Export, Rooms, Door Numbering, Sheets &amp; AI (Revit 2024–2027)</title>
+<meta name="description" content="ReviX is a free add-in for Autodesk Revit 2024–2027: export PDF sheets with your team, rooms and finishes from Excel, renumber doors by room, bulk-edit sheets and parameters, find MEP penetrations, and chat with your model using AI. No admin rights needed.">
+<link rel="canonical" href="https://scorpion30.github.io/revix-for-revit/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReviX for Revit">
+<meta property="og:url" content="https://scorpion30.github.io/revix-for-revit/">
+<meta property="og:title" content="ReviX – Free Revit add-in that does the boring part">
+<meta property="og:description" content="Batch export with your team, rooms and finishes from Excel, door numbering, sheets, parameters, coordination and AI chat. Revit 2024–2027, free.">
+<meta property="og:image" content="https://scorpion30.github.io/revix-for-revit/preview-full.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","@id":"https://scorpion30.github.io/revix-for-revit/#app","name":"ReviX","alternateName":["ReviX for Revit","Revix Revit add-in"],
+  "description":"Free add-in for Autodesk Revit 2024, 2025, 2026 and 2027 that automates repetitive BIM work: distributed PDF export across teammates' Revit sessions, rooms and finishes from Excel, door renumbering by room, sheet and parameter management, MEP penetration checks, and an AI chat that works inside the model.",
+  "url":"https://scorpion30.github.io/revix-for-revit/","downloadUrl":"https://github.com/scorpion30/revix-for-revit/releases/latest/download/Revix-Setup.exe",
+  "softwareVersion":"1.2.0","applicationCategory":"DesignApplication","applicationSubCategory":"Autodesk Revit add-in","operatingSystem":"Windows 10, Windows 11",
+  "softwareRequirements":"Autodesk Revit 2024, 2025, 2026 or 2027","fileSize":"30MB","isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "image":"https://scorpion30.github.io/revix-for-revit/revix-logo.png","screenshot":"https://scorpion30.github.io/revix-for-revit/preview-full.jpg",
+  "featureList":["Distributed Export: split a PDF sheet export across teammates who have the same model open","Rooms Manager: room data to Excel and finishes modelled back from Excel","Sync Finishes: finish Type Marks written into room parameters","Renumber Doors by the room they open into, with preview","Doc Manager: filter, bulk-edit, renumber and audit hundreds of sheets","Sheet Manager: create sheets in batches and place views, schedules and legends","Parameter Editor: edit any category's parameters in Excel and preview changes before import","Coordination Manager: find MEP penetrations through walls and floors","AI Connect: connect your AI app (such as Claude) to Revit","AI Chat: chat panel inside Revit using your own Gemini, Claude or OpenAI key"],
+  "publisher":{"@id":"https://scorpion30.github.io/revix-for-revit/#org"}},
+ {"@type":"Organization","@id":"https://scorpion30.github.io/revix-for-revit/#org","name":"ReviX","url":"https://scorpion30.github.io/revix-for-revit/","logo":"https://scorpion30.github.io/revix-for-revit/revix-mark.png",
+  "sameAs":["https://www.youtube.com/@Build-Smart","https://github.com/scorpion30/revix-for-revit"]},
+ {"@type":"WebSite","@id":"https://scorpion30.github.io/revix-for-revit/#site","name":"ReviX for Revit","url":"https://scorpion30.github.io/revix-for-revit/","publisher":{"@id":"https://scorpion30.github.io/revix-for-revit/#org"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Which Revit versions are supported?","acceptedAnswer":{"@type":"Answer","text":"Revit 2024, 2025, 2026 and 2027 on Windows. One installer covers all of them; install Revit 2027 later and just run the installer again."}},
+  {"@type":"Question","name":"Do I need admin rights?","acceptedAnswer":{"@type":"Answer","text":"No. ReviX installs into your own user folders, so it works on locked-down office PCs without IT."}},
+  {"@type":"Question","name":"Is my model sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. ReviX works inside Revit on your computer. With AI Connect, your own AI app talks to Revit locally; with AI Chat, requests go only to the AI provider whose key you entered."}},
+  {"@type":"Question","name":"Can I undo what a tool did?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool writes its changes as a single Revit transaction — press Ctrl+Z once to undo it."}},
+  {"@type":"Question","name":"How do I update?","acceptedAnswer":{"@type":"Answer","text":"Download the latest installer from this page and run it over the old one. Your settings are kept."}},
+  {"@type":"Question","name":"How do I uninstall?","acceptedAnswer":{"@type":"Answer","text":"Windows Settings → Apps → Installed apps → Revix → Uninstall."}},
+  {"@type":"Question","name":"Found a bug or have an idea?","acceptedAnswer":{"@type":"Answer","text":"Click Feedback on the ReviX tab inside Revit. It goes straight to the developer, and replies show up right there in Revit."}},
+  {"@type":"Question","name":"Why are some buttons grey?","acceptedAnswer":{"@type":"Answer","text":"Those tools are still being refined. They light up in a future version once they're reliable enough to trust with your project."}}
+ ]}
+]}
+</script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,7 +384,19 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
       <h2>Everything on the ReviX tab.</h2>
       <p>Each tool does one job well and shows you what will change before it touches the model.</p>
     </div>
-    <div class="tools-grid" id="tools-grid"></div>
+    <div class="tools-grid" id="tools-grid">
+      <article class="tool"><h3><a href="tools/revit-batch-export-pdf-with-team.html">Distributed Export</a></h3><p>Teammates who already have the same model open export part of your sheets on their own Revit. Every PDF lands in your folder.</p></article>
+      <article class="tool"><h3><a href="tools/revit-room-finishes-from-excel.html">Rooms Manager</a></h3><p>Export room data to Excel, bring finish specs back in and model wall, floor and ceiling finishes from them.</p></article>
+      <article class="tool"><h3><a href="tools/revit-sync-room-finishes-schedule.html">Sync Finishes</a></h3><p>Reads finish Type Marks from the model and writes them into room parameters, so schedules match the geometry.</p></article>
+      <article class="tool"><h3><a href="tools/revit-renumber-doors-by-room.html">Renumber Doors</a></h3><p>Numbers every door after the room it opens into, with a live preview and a list of anything it skipped.</p></article>
+      <article class="tool"><h3><a href="tools/revit-bulk-edit-sheets-doc-manager.html">Doc Manager</a></h3><p>Filter hundreds of sheets, bulk-edit their parameters, renumber them and audit for missing data or duplicates.</p></article>
+      <article class="tool"><h3><a href="tools/revit-place-views-on-sheets-batch.html">Sheet Manager</a></h3><p>Drag views and schedules onto sheets, create sheets in batches and place one legend on many sheets at once.</p></article>
+      <article class="tool"><h3><a href="tools/revit-edit-parameters-in-excel.html">Parameter Editor</a></h3><p>Export any category's parameters to Excel, edit there, and see exactly what will change before importing back.</p></article>
+      <article class="tool"><h3><a href="tools/revit-find-mep-penetrations.html">Coordination Manager</a></h3><p>Find MEP penetrations through walls and floors and check model coordination issues in one place.</p></article>
+      <article class="tool"><h3><a href="tools/revit-ai-connect-mcp.html">AI Connect</a></h3><p>Connect Revit to the AI app you already use, then just ask. Every AI change is one undo step.</p></article>
+      <article class="tool"><h3><a href="tools/revit-ai-chat.html">AI Chat</a></h3><p>A chat panel docked inside Revit: ask about the open model and fix things in one go.</p></article>
+    </div>
+    <p style="margin-top:28px;color:var(--muted)">Step-by-step pages for each tool: <a href="tools/" style="color:var(--cyan);text-decoration:underline">all ReviX tools</a>.</p>
   </div>
 </section>
 
@@ -461,6 +506,8 @@ const TOOLS = [
   {id:"aichat",   name:"AI Chat",              tag:"Chat with your model in Revit",     desc:"A chat panel docked inside Revit: ask about the open model and fix things in one go.", video:"", from:"", inGrid:false},
   {id:"feedback", name:"Feedback",             tag:"Talk to the developer",             desc:"Send an idea or a bug straight to the developer and get the reply right inside Revit.", video:"", from:""}
 ];
+/* tool page in tools/ (made by _tools/make-pages.mjs) */
+const PAGES = {"distexport": "revit-batch-export-pdf-with-team", "rooms": "revit-room-finishes-from-excel", "finishes": "revit-sync-room-finishes-schedule", "doors": "revit-renumber-doors-by-room", "docs": "revit-bulk-edit-sheets-doc-manager", "sheets": "revit-place-views-on-sheets-batch", "params": "revit-edit-parameters-in-excel", "coord": "revit-find-mep-penetrations", "aiconnect": "revit-ai-connect-mcp", "aichat": "revit-ai-chat"};
 const SOON = [
   {id:"layout",name:"Layout Generator"},{id:"area",name:"Area Analysis"},
   {id:"annotate",name:"Auto Annotate"},{id:"roomlimit",name:"Room Limit"},{id:"cad",name:"CAD Insight"}
@@ -479,6 +526,7 @@ document.getElementById("tools-grid").innerHTML = TOOLS.filter(t=>t.inGrid!==fal
     <div class="acts">
       <a class="pv" href="#demo" data-demo="${t.id}">${eye}15-sec preview</a>
       <a href="${fullLink(t)||'#'}" target="_blank" rel="noopener" ${fullLink(t)?'':'hidden'}>${play}Watch the video</a>
+      ${PAGES[t.id]?`<a href="tools/${PAGES[t.id]}.html">How it works →</a>`:''}
     </div>
   </article>`).join("");
 
