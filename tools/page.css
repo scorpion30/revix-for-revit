@@ -32,3 +32,9 @@ details p{margin-top:8px}
 .more li{margin:8px 0;color:var(--muted)}
 .foot{border-top:1px solid var(--line);padding:24px 20px 40px;font-size:14px;color:var(--muted)}
 .foot a{color:var(--muted)}
+.list{padding-left:22px;margin-top:10px}
+.list li{margin:8px 0;color:#cdd7ec}
+.tbl{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);color:#cdd7ec}
+th{color:var(--muted);font-size:14px;font-weight:600}

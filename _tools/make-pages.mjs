@@ -95,14 +95,61 @@ const TOOLS = [
     video: '', from: '',
   },
   {
-    id: 'aiconnect', slug: 'revit-ai-connect-mcp', name: 'AI Connect',
-    title: 'Connect Claude, Cursor or Codex to Revit (MCP) – ReviX AI Connect',
-    h1: 'Connect the AI app you already use to Revit',
-    answer: 'ReviX AI Connect links Revit to AI apps that support MCP, such as Claude, Cursor, Codex, VS Code, Windsurf or Gemini CLI. You ask in plain language and the AI reads and changes the open model; every AI change is one undo step.',
-    problem: 'Simple model questions and edits ("how many doors per level", "make a room schedule", "which sheets have no views") take many clicks or a Dynamo script.',
-    steps: ['Open the ReviX tab and click AI Connect.', 'Pick the AI app installed on your PC and connect it.', 'Ask the AI to find, count, schedule, tag, create or export things in the open model.'],
-    faq: [['Is my model sent anywhere?', 'Your AI app talks to Revit locally through ReviX. What the AI app itself sends to its provider depends on that app.']],
-    video: 'https://www.youtube.com/shorts/FMvmdjEaejQ', from: '2026-11-12',
+    id: 'aiconnect', slug: 'revit-ai-connect-mcp', name: 'AI Connect', updated: '2026-12-18', count: true,
+    title: 'Connect Claude to Revit – Free Revit MCP Add-in | ReviX',
+    desc: 'Connect Claude, ChatGPT desktop or Cursor to Revit in one click. Free MCP add-in for Revit 2024–2027 that reads and edits the open model. No API key needed.',
+    h1: 'How to connect Claude to Revit (free, no API key)',
+    answer: 'Install the free ReviX add-in, click AI Connect on the ReviX tab and press Connect next to Claude. ReviX sets up the MCP connection for you, so Claude can read and edit the Revit model you have open. It also works with ChatGPT desktop, Codex, Cursor, VS Code Copilot, Windsurf and Gemini CLI.',
+    problem: 'Connecting an AI app to Revit usually means installing a separate MCP server, editing a JSON config file by hand and keeping the right ports and versions in step. Most people stop there. ReviX does that part for you: the MCP server is inside the add-in, and one button adds it to your AI app.',
+    stepsTitle: 'Connect Claude to Revit in 5 steps',
+    steps: [
+      'Download ReviX, close Revit and run the installer. It does not need admin rights.',
+      'Open Revit with a project, go to the ReviX tab and click AI Connect.',
+      'Quit Claude completely the first time (right-click its icon by the clock, then Quit).',
+      'Press Connect next to Claude. ReviX adds itself to Claude\'s settings.',
+      'Open Claude again, start a new chat and ask about the model, for example "How many doors are on each level?"',
+    ],
+    sections: [
+      { h: 'What you can ask', p: 'You write in plain language and the AI picks from 40 Revit tools. Some requests to start with:', list: [
+        'Count the doors on each level and group them by type.',
+        'Find every door narrower than 900 mm and colour it red in this view.',
+        'Create a door schedule with Mark, Type, Width, Height and Level.',
+        'Create a floor plan for every level and apply my view template.',
+        'Tag all the rooms in this view and dimension the grids.',
+        'Which views are not on any sheet?',
+        'Check the model health and group the warnings.',
+        'Export the A-100 sheets to PDF.',
+      ] },
+      { h: 'It edits the model, not only reads it', p: 'ReviX can create walls, floors, rooms, levels, grids, views, sheets, schedules, tags and dimensions. It can change parameters and types, and export PDF, DWG, IFC and CSV.', list: [
+        'Every change is one Revit undo step, so Ctrl+Z takes it back.',
+        'If no tool fits the job, the AI can write a C# macro. Revit shows you the code and nothing runs until you approve it.',
+        'You choose when the AI has access. Press Stop, or close Revit, and it is disconnected.',
+      ] },
+      { h: 'AI apps that work with it', table: [['AI app', 'What to do after pressing Connect'],
+        ['Claude (desktop app and Claude Code)', 'Open Claude again and start a new chat or Code session'],
+        ['ChatGPT desktop, Codex CLI and IDE', 'Quit and reopen the app. It does not work on chatgpt.com'],
+        ['Cursor', 'Restart Cursor and enable "revix" under MCP if asked'],
+        ['VS Code Copilot', 'Reload VS Code and use Copilot Chat in Agent mode'],
+        ['Windsurf', 'Restart Windsurf and refresh the MCP servers in Cascade'],
+        ['Gemini CLI', 'Restart it, then type /mcp to check'],
+        ['Another app with local MCP support', 'Choose "Other app…" and paste the configuration ReviX copies for you']] },
+      { h: 'If Claude does not see Revit', list: [
+        'Keep Revit open with a project loaded, and check that the AI Connect window says "Connected to Claude".',
+        'Quit Claude fully, not just its window, then open it and start a new chat.',
+        'Connect one AI app at a time. Connecting a second one replaces the first.',
+        'Close any open dialog in Revit. Revit cannot answer while a dialog is waiting for you.',
+      ] },
+    ],
+    faq: [
+      ['Do I need an API key to connect Claude to Revit?', 'No. AI Connect uses the AI app and the account you already have. The usage limits of your own AI plan apply.'],
+      ['Is this an MCP server for Revit?', 'Yes. ReviX runs a local MCP server inside Revit and connects your AI app to it. You do not install a separate server or edit a config file.'],
+      ['Can Claude change my model, or only read it?', 'Both. It can create, edit and document as well as count and check. Each change is one Revit undo step.'],
+      ['Is my model sent anywhere?', 'ReviX connects to your AI app on your own computer. The AI app then sends what it reads to its provider, such as Anthropic or OpenAI, under your account with them. Check your company policy before using it on confidential projects.'],
+      ['Does it work in the browser version of Claude or ChatGPT?', 'No. The browser versions cannot reach a program on your computer. Use the desktop app.'],
+      ['Can I chat without leaving Revit?', 'Yes, with ReviX AI Chat, a panel inside Revit. That one needs your own API key.'],
+    ],
+    video: 'https://www.youtube.com/watch?v=_YK6iqeUL3Q', from: '2026-11-12', thumb: 'https://i.ytimg.com/vi/_YK6iqeUL3Q/maxresdefault.jpg',
+    videoName: 'Claude + Revit: Connect AI to Revit in One Click',
   },
   {
     id: 'aichat', slug: 'revit-ai-chat', name: 'AI Chat',
@@ -132,17 +179,27 @@ const head = (t, url) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Generated by _tools/make-pages.mjs - edit the list there, not this file. -->
 <title>${esc(t.title)}</title>
-<meta name="description" content="${esc(t.answer)}">
+<meta name="description" content="${esc(t.desc || t.answer)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ReviX for Revit">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(t.title)}">
-<meta property="og:description" content="${esc(t.answer)}">
+<meta property="og:description" content="${esc(t.desc || t.answer)}">
 <meta property="og:image" content="${SITE}poster-${t.id}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="page.css">`;
+
+// Extra blocks for longer pages: a heading, then any of a paragraph, a list and a table (first row = header).
+const section = (x) => `
+<h2>${esc(x.h)}</h2>${x.p ? `\n<p>${esc(x.p)}</p>` : ''}${x.list ? `\n<ul class="list">${x.list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}${x.table ? `\n<div class="tbl"><table>${x.table.map((row, i) => `<tr>${row.map((c) => (i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</table></div>` : ''}`;
+
+// The same visit/download counter as the home page, copied from it so there is one source (for pages with count: true).
+const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const counterJs = (home.match(/\(function\(\)\{\s*try\{\s*if\(location\.hostname[\s\S]*?\}\)\(\);/) || [])[0];
+if (!counterJs) throw new Error('Visit counter not found in index.html');
+const COUNTER = `\n<script>\n// Same visit and download counter as the home page: no cookies, a random visitor id.\n${counterJs}\n</script>`;
 
 function page(t) {
   const url = `${SITE}tools/${t.slug}.html`;
@@ -160,15 +217,15 @@ function page(t) {
       about: { '@type': 'SoftwareApplication', name: 'ReviX', applicationCategory: 'DesignApplication', operatingSystem: 'Windows',
         softwareRequirements: 'Autodesk Revit 2024–2027', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: DOWNLOAD, url: SITE } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    ...(yid && t.from ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: `${t.name} – ReviX for Revit`, description: t.answer,
-      thumbnailUrl: `${SITE}poster-${t.id}.jpg`, uploadDate: t.from, embedUrl: `https://www.youtube.com/embed/${yid}`, contentUrl: t.video }] : []),
+    ...(yid && t.from ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: t.videoName || `${t.name} – ReviX for Revit`, description: t.answer,
+      thumbnailUrl: t.thumb || `${SITE}poster-${t.id}.jpg`, uploadDate: t.from, embedUrl: `https://www.youtube.com/embed/${yid}`, contentUrl: t.video }] : []),
   ];
   return `${head(t, url)}
 ${jsonld.map(ld).join('\n')}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="../"><img src="../revix-mark.png" alt="" width="28" height="28"><span>REVI<b>X</b></span></a>
-<a class="btn" href="${DOWNLOAD}">Download free</a></div></header>
+<a class="btn js-download" href="${DOWNLOAD}">Download free</a></div></header>
 <main class="wrap">
 <nav class="crumbs"><a href="../">ReviX</a> › <a href="../#tools">Tools</a> › ${esc(t.name)}</nav>
 <span class="eyebrow">${esc(t.name)} · free Revit add-in</span>
@@ -177,16 +234,16 @@ ${jsonld.map(ld).join('\n')}
 ${media}
 <h2>The problem</h2>
 <p>${esc(t.problem)}</p>
-<h2>How to do it with ReviX</h2>
-<ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+<h2>${esc(t.stepsTitle || 'How to do it with ReviX')}</h2>
+<ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>${(t.sections || []).map(section).join('')}
 <div class="cta"><div><b>ReviX ${VERSION}</b> · free · Revit 2024, 2025, 2026, 2027 · Windows · about 30 MB</div>
-<a class="btn big" href="${DOWNLOAD}">Download ReviX</a></div>
+<a class="btn big js-download" href="${DOWNLOAD}">Download ReviX</a></div>
 <h2>Questions</h2>
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 <h2>More ReviX tools</h2>
 <ul class="more">${others.map((x) => `<li><a href="${x.slug}.html">${esc(x.name)}</a> – ${esc(x.h1)}</li>`).join('')}</ul>
 </main>
-<footer class="wrap foot">© ReviX · <a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="${YT}">YouTube</a> · Autodesk and Revit are trademarks of Autodesk, Inc.</footer>
+<footer class="wrap foot">© ReviX · <a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="${YT}">YouTube</a> · Autodesk and Revit are trademarks of Autodesk, Inc.</footer>${t.count ? COUNTER : ''}
 </body>
 </html>
 `;
@@ -214,10 +271,11 @@ fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), `${head(toolsIndex, `${
 `);
 
 // sitemap.xml, robots.txt (only read by search engines at a domain root, kept for a future custom domain) and llms.txt.
-const today = new Date().toISOString().slice(0, 10);
-const urls = [SITE, `${SITE}tools/`, ...TOOLS.map((t) => `${SITE}tools/${t.slug}.html`), `${SITE}privacy.html`];
+// lastmod = the day a page really changed: set `updated` on a tool when you edit it.
+const FIRST = '2026-12-03';
+const urls = [[SITE, '2026-12-18'], [`${SITE}tools/`, '2026-12-18'], ...TOOLS.map((t) => [`${SITE}tools/${t.slug}.html`, t.updated || FIRST]), [`${SITE}privacy.html`, FIRST]];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`), '</urlset>', ''].join('\n'));
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`), '</urlset>', ''].join('\n'));
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), [
   '# ReviX for Revit', '',
