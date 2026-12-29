@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const SITE = 'https://scorpion30.github.io/revix-for-revit/';
 const DOWNLOAD = 'https://github.com/scorpion30/revix-for-revit/releases/latest/download/Revix-Setup.exe';
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const YT = 'https://www.youtube.com/@Build-Smart';
 
 // id = icon/video file name used on the home page. video/from = YouTube link and publish date (empty = only the 15-sec preview).
@@ -20,8 +20,8 @@ const TOOLS = [
     h1: 'Export hundreds of Revit sheets to PDF in a fraction of the time',
     answer: 'ReviX Distributed Export splits one big PDF export across teammates who already have the same Revit model open. Each PC exports its share of the sheets in the background and every PDF lands in your folder.',
     problem: 'Exporting a full drawing set (300+ sheets) ties up one PC for an hour or more, usually right before a deadline, while the other Revit sessions in the office sit idle.',
-    steps: ['Open the ReviX tab and click Distributed Export.', 'Pick the sheets and the export settings, as you would for a normal export.', 'ReviX finds teammates who have the same model open and gives each one a share of the sheets.', 'Their Revit exports in the background; the PDFs are collected in your output folder.'],
-    faq: [['Does every teammate need ReviX installed?', 'Yes. Each PC that helps with the export needs ReviX and the same model open in Revit.'], ['Is it finished?', 'Distributed Export is in beta in version 1.2.0. Use the Feedback button inside Revit to report anything that goes wrong.']],
+    steps: ['Open the ReviX tab and click Distributed Export.', 'Pick the sheets and the export settings, as you would for a normal export.', 'Press Scan and tick the teammates who have the same model open. Each one gets a request to Accept or Decline.', 'ReviX shares the sheets between your computer and everyone who accepted; the files are collected in your output folder.'],
+    faq: [['Does every teammate need ReviX installed?', 'Yes. Each PC that helps needs the same ReviX version (1.3.0 or newer), the same model open in Revit, and "Available for team exports" turned on once in the Distributed Export window.'], ['How do the computers connect?', 'Through the ACC project folder (Autodesk Desktop Connector), or through an office shared folder such as \\\\SERVER\\RevixTeam that everyone can write to.'], ['Is it finished?', 'Distributed Export is in beta in version 1.3.0. Use the Feedback button inside Revit to report anything that goes wrong.']],
     video: 'https://www.youtube.com/watch?v=95F5Vufopr8', from: '2026-12-02',
   },
   {
